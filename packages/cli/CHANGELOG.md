@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- `agx serve --room-sealed-only` without a resolved room key did nothing and said nothing for the whole run; it now warns at startup that the flag has nothing to act on (every room message arrives unsealed) and says where a key comes from.
+
 ## 0.9.0
 
 Released with `@nostr-agx/core`, `@nostr-agx/nostr`, `@nostr-agx/tailscale` and `@nostr-agx/buzz` 0.9.0. Buzz rooms can be sealed with a room key the relay never sees, `agx gateway`'s requester keeps its place across restarts, and `agx relay` tells `agx doctor` its version. A minor release rather than a patch, because a relay proxy now refuses a WebSocket class that bypasses it and several commands behave differently: see Changed.
