@@ -5,6 +5,7 @@
 ### Fixed
 
 - `agx serve --room-sealed-only` without a resolved room key did nothing and said nothing for the whole run; it now warns at startup that the flag has nothing to act on (every room message arrives unsealed) and says where a key comes from.
+- The client now verifies a stored `roomAttestation`'s signature, not only its shape: `agx config set roomAttestation` refuses a well-formed attestation minted for another profile's key (exit 2), and `agx serve`'s room connections (`--room` and per-binding) verify it against this profile's key at startup instead of leaving the refusal to the relay mid-run.
 
 ## 0.9.0
 
